@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Morse Code — 8-Week Mastery Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#060910;--bg2:#0c1018;--bg3:#111820;--bg4:#171f28;
+  --border:rgba(34,211,238,0.1);--border2:rgba(34,211,238,0.2);
+  --text:#e8f4ff;--text2:#8ab0cc;--text3:#4a6a85;
+  --cyan:#22d3ee;--cyan-dim:#0891b2;--cyan-bg:rgba(34,211,238,0.08);--cyan-border:rgba(34,211,238,0.25);
+  --amber:#f5a623;--amber-bg:rgba(245,166,35,0.09);--amber-border:rgba(245,166,35,0.25);
+  --green:#00d17a;--green-bg:rgba(0,209,122,0.09);--green-border:rgba(0,209,122,0.25);
+  --coral:#ff6b6b;--coral-bg:rgba(255,107,107,0.09);--coral-border:rgba(255,107,107,0.25);
+  --purple:#a78bfa;--purple-bg:rgba(167,139,250,0.09);
+  --font:'DM Sans',sans-serif;--mono:'DM Mono',monospace;--display:'DM Serif Display',serif;
+  --r:10px;--rl:16px;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 35% at 15% 10%,rgba(34,211,238,0.06) 0%,transparent 60%),radial-gradient(ellipse 40% 25% at 85% 85%,rgba(245,166,35,0.04) 0%,transparent 60%);pointer-events:none;z-index:0}
+
+.hero{position:relative;z-index:1;padding:40px 32px 28px;border-bottom:1px solid var(--border);max-width:1000px;margin:0 auto}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.hero-label{font-size:11px;color:var(--cyan);text-transform:uppercase;letter-spacing:0.12em;font-weight:600;margin-bottom:8px}
+.hero h1{font-family:var(--display);font-size:clamp(26px,5vw,46px);font-weight:400;letter-spacing:-0.02em;line-height:1.1}
+.hero h1 em{font-style:italic;color:var(--cyan)}
+.hero-sub{font-size:13px;color:var(--text2);margin-top:8px;line-height:1.6;max-width:480px}
+.tagline{font-size:12px;color:var(--cyan);font-style:italic;margin-top:5px}
+.hero-stats{display:flex;gap:22px;flex-wrap:wrap;flex-shrink:0}
+.hstat{text-align:center}.hstat-n{font-size:26px;font-weight:600;color:var(--cyan)}.hstat-l{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-top:2px}
+.prog-wrap{display:flex;justify-content:space-between;margin-bottom:6px}
+.prog-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.07em}
+.prog-val{font-size:11px;color:var(--text2)}
+.prog-bar{height:6px;background:var(--border2);border-radius:3px;overflow:hidden}
+.prog-fill{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--cyan),var(--amber));transition:width 0.6s}
+
+.main{max-width:1000px;margin:0 auto;padding:26px 32px;position:relative;z-index:1}
+
+.week-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.wtab{font-size:12px;padding:6px 14px;border-radius:100px;border:1px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;font-family:var(--font);transition:all 0.15s}
+.wtab:hover{color:var(--text);border-color:var(--border2)}
+.wtab.on{background:var(--cyan);border-color:var(--cyan);color:#000;font-weight:600}
+
+.day-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;margin-bottom:22px}
+.day-btn{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:10px 6px;cursor:pointer;text-align:center;transition:all 0.15s;position:relative}
+.day-btn:hover{border-color:var(--border2);background:var(--bg3)}
+.day-btn.done{background:var(--cyan-bg);border-color:var(--cyan-border)}
+.day-btn.done .dchk{display:block}
+.day-btn.current{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan)}
+.day-lbl{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.07em;display:block;margin-bottom:2px}
+.day-n{font-size:18px;font-weight:600;color:var(--text);display:block}
+.dchk{display:none;position:absolute;top:5px;right:7px;font-size:10px;color:var(--cyan)}
+.day-sc{font-size:10px;color:var(--cyan);display:block;margin-top:2px}
+
+.lesson-hdr{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:20px 24px;margin-bottom:14px}
+.lesson-week-lbl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px}
+.lesson-title{font-size:20px;font-weight:600;margin-bottom:5px}
+.lesson-focus{font-size:13px;color:var(--text2);line-height:1.6}
+.lesson-badge{display:inline-block;font-size:11px;padding:3px 10px;border-radius:100px;font-weight:500;margin-top:8px;background:var(--cyan-bg);border:1px solid var(--cyan-border);color:var(--cyan)}
+
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:18px}
+.ct{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:13px}
+
+.crow{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid var(--border)}
+.crow:first-child{border-top:none;padding-top:0}
+.chk{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--border2);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.15s;margin-top:1px}
+.chk.on{background:var(--cyan);border-color:var(--cyan)}
+.chk.on::after{content:'✓';font-size:11px;color:#000;font-weight:700}
+.clbl{font-size:13px;line-height:1.5;cursor:pointer;flex:1}
+.clbl.done{text-decoration:line-through;color:var(--text3)}
+
+/* MORSE DISPLAY */
+.morse-item{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg3);border-radius:var(--r);margin-bottom:6px;border:1px solid var(--border)}
+.morse-char{font-size:22px;font-weight:600;color:var(--text);width:32px;flex-shrink:0;text-align:center}
+.morse-code{font-family:var(--mono);font-size:16px;color:var(--cyan);flex:1;letter-spacing:0.1em}
+.morse-word{font-size:12px;color:var(--text2);flex:1}
+.morse-play{background:var(--cyan-bg);border:1px solid var(--cyan-border);border-radius:100px;padding:5px 12px;font-size:12px;color:var(--cyan);cursor:pointer;font-family:var(--font);white-space:nowrap;transition:all 0.15s}
+.morse-play:hover{background:var(--cyan);color:#000}
+
+/* FLASHCARD */
+.flashcard{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rl);padding:40px 24px;text-align:center;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;margin-bottom:14px}
+.flashcard:hover{border-color:var(--cyan-border)}
+.flashcard.flipped{border-color:var(--cyan-border);background:var(--cyan-bg)}
+.fc-label{font-size:10px;color:var(--cyan);text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-bottom:10px}
+.fc-main{font-size:36px;font-weight:600;color:var(--text);margin-bottom:8px;font-family:var(--mono);letter-spacing:0.15em}
+.fc-answer{font-size:20px;color:var(--text2);display:none;margin-top:4px;font-family:var(--mono)}
+.fc-tap{font-size:12px;color:var(--text3);margin-top:14px}
+.fc-tip{font-size:12px;color:var(--text2);line-height:1.6;margin-top:10px;font-style:italic}
+.aud-btn{background:var(--bg4);border:1px solid var(--border2);border-radius:100px;padding:6px 14px;font-size:12px;color:var(--cyan);cursor:pointer;font-family:var(--font);display:inline-flex;align-items:center;gap:6px;transition:all 0.15s;margin:8px auto 0}
+.aud-btn:hover{background:var(--cyan-bg);border-color:var(--cyan)}
+.fc-nav{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.fc-btn{font-size:13px;padding:9px 22px;border-radius:var(--r);border:1px solid var(--border2);background:var(--bg3);cursor:pointer;font-family:var(--font);transition:all 0.15s;font-weight:500}
+.fc-btn.good{border-color:var(--green);color:var(--green)}.fc-btn.good:hover{background:var(--green-bg)}
+.fc-btn.again{border-color:var(--coral);color:var(--coral)}.fc-btn.again:hover{background:var(--coral-bg)}
+
+/* QUIZ */
+.quiz-q{font-size:22px;font-weight:600;text-align:center;margin:14px 0 20px;font-family:var(--mono);letter-spacing:0.12em;color:var(--cyan)}
+.quiz-q-label{font-size:12px;color:var(--text3);text-align:center;margin-bottom:4px}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.qopt{font-size:14px;font-weight:500;padding:12px;border-radius:var(--r);border:1px solid var(--border2);background:var(--bg3);cursor:pointer;font-family:var(--mono);text-align:center;color:#fff;transition:all 0.15s;letter-spacing:0.05em}
+.qopt:hover:not(.locked){background:var(--bg4)}
+.qopt.correct{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+.qopt.wrong{background:var(--coral-bg);border-color:var(--coral);color:var(--coral)}
+.qz-stats{display:flex;gap:18px;justify-content:center;margin-bottom:14px}
+.qs{text-align:center}.qs-n{font-size:22px;font-weight:600;color:var(--cyan)}.qs-l{font-size:10px;color:var(--text3)}
+
+/* PRACTICE KEYER */
+.keyer{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rl);padding:20px;text-align:center;margin-bottom:14px}
+.keyer-display{font-family:var(--mono);font-size:24px;color:var(--cyan);min-height:36px;letter-spacing:0.15em;margin-bottom:12px;background:var(--bg4);border-radius:var(--r);padding:8px 16px;border:1px solid var(--border)}
+.keyer-decoded{font-size:18px;color:var(--text);min-height:28px;margin-bottom:14px;font-weight:500}
+.key-btn{width:100px;height:100px;border-radius:50%;background:var(--cyan-bg);border:2px solid var(--cyan);color:var(--cyan);font-size:14px;font-weight:600;cursor:pointer;font-family:var(--font);transition:all 0.1s;user-select:none}
+.key-btn:active,.key-btn.pressed{background:var(--cyan);color:#000;transform:scale(0.95)}
+.keyer-btns{display:flex;gap:12px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.keyer-small{font-size:12px;padding:7px 16px;border-radius:var(--r);border:1px solid var(--border2);background:var(--bg3);color:var(--text2);cursor:pointer;font-family:var(--font)}
+.keyer-small:hover{background:var(--bg4);color:var(--text)}
+
+.tip-box{padding:12px 14px;border-radius:var(--r);font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:12px;background:var(--cyan-bg);border:1px solid var(--cyan-border)}
+.tip-box strong{color:var(--text)}
+
+.complete-banner{background:var(--cyan-bg);border:1px solid var(--cyan-border);border-radius:var(--rl);padding:22px;text-align:center;margin-bottom:14px}
+.complete-banner h3{font-size:19px;font-weight:600;color:var(--cyan);margin-bottom:5px}
+.complete-banner p{font-size:13px;color:var(--text2)}
+
+.btn{font-size:13px;padding:9px 18px;border-radius:var(--r);border:1px solid var(--border2);background:var(--bg3);color:var(--text2);cursor:pointer;font-family:var(--font);transition:all 0.15s}
+.btn:hover{background:var(--bg4);color:var(--text)}
+.btn.go{background:var(--cyan);border-color:var(--cyan);color:#000;font-weight:600}
+.btn.go:hover{background:var(--cyan-dim)}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+
+.back-link{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text3);text-decoration:none;margin-bottom:20px;transition:color 0.15s}
+.back-link:hover{color:var(--cyan)}
+
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:6px;margin-bottom:14px}
+.ref-item{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:8px;text-align:center;cursor:pointer;transition:all 0.15s}
+.ref-item:hover{border-color:var(--cyan-border);background:var(--cyan-bg)}
+.ref-char{font-size:18px;font-weight:600;color:var(--text);display:block}
+.ref-code{font-family:var(--mono);font-size:13px;color:var(--cyan);display:block;margin-top:3px;letter-spacing:0.1em}
+
+@media(max-width:600px){
+  .hero,.main{padding:18px 14px}
+  .sg{grid-template-columns:1fr}
+  .quiz-opts{grid-template-columns:1fr 1fr}
+  .ref-grid{grid-template-columns:repeat(auto-fill,minmax(65px,1fr))}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-top">
+    <div>
+      <div class="hero-label">8 Weeks to Morse Code Mastery</div>
+      <h1>Morse <em>Code</em> Plan</h1>
+      <div class="hero-sub">Daily lessons. Audio beeps. Flashcards and quizzes every day. From zero to reading and sending Morse Code.</div>
+      <div class="tagline">✦ Consistency Over Perfection ✦</div>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-n" id="stat-days">0</div><div class="hstat-l">days done</div></div>
+      <div class="hstat"><div class="hstat-n" id="stat-chars">0</div><div class="hstat-l">chars learned</div></div>
+      <div class="hstat"><div class="hstat-n" id="stat-acc">—</div><div class="hstat-l">quiz accuracy</div></div>
+    </div>
+  </div>
+  <div class="prog-wrap">
+    <span class="prog-label">Overall Progress</span>
+    <span class="prog-val" id="prog-val">0 / 40 · 0%</span>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+</div>
+
+<div class="main">
+  <a href="https://trustcircleenterprise.github.io/life-hq-site/" class="back-link">← Back to Life HQ</a>
+  <div class="week-tabs" id="week-tabs"></div>
+  <div class="day-grid" id="day-grid"></div>
+  <div id="lesson-area"></div>
+</div>
+
+<script>
+// ── MORSE CODE DATA ───────────────────────────────────────────
+const MORSE = {
+  'A':'.-','B':'-...','C':'-.-.','D':'-..','E':'.','F':'..-.','G':'--.','H':'....','I':'..','J':'.---',
+  'K':'-.-','L':'.-..','M':'--','N':'-.','O':'---','P':'.--.','Q':'--.-','R':'.-.','S':'...','T':'-',
+  'U':'..-','V':'...-','W':'.--','X':'-..-','Y':'-.--','Z':'--..',
+  '0':'-----','1':'.----','2':'..---','3':'...--','4':'....-','5':'.....',
+  '6':'-....','7':'--...','8':'---..','9':'----.',
+  '.':'.-.-.-',',':'--..--','?':'..--..','!':'-.-.--','/':'-..-.','@':'.--.-.','=':'-...-'
+};
+
+const MORSE_REVERSE = {};
+Object.entries(MORSE).forEach(([k,v])=>MORSE_REVERSE[v]=k);
+
+// Memory tricks for each letter
+const TRICKS = {
+  'A':'A has 1 dot then dash — like A starts with a small step then a big leap',
+  'B':'B is like BAM — dash then 3 dots, like a bomb dropping',
+  'C':'C sounds like di-dah-di-dah — like a CHOO-CHOO train',
+  'D':'D is DOT — dash then 2 dots, like D starts then stops',
+  'E':'E is just ONE dot — simplest letter, most common in English',
+  'F':'F is ..-.  — like "di di dah dit" = F sounds like a flute',
+  'G':'G is --.  — two dashes and a dot, like a GONG',
+  'H':'H is .... — four dots, like H has 4 strokes in writing',
+  'I':'I is .. — two dots, like two eyes',
+  'J':'J is .--- — one dot three dashes, like J has one short top and long bottom',
+  'K':'K is -.- — dit dah dit — like a KNOCK: knock-KNOCK-knock',
+  'L':'L is .-.. — like el-E-ment: dah dit dit',
+  'M':'M is -- — two dashes, like M has two humps',
+  'N':'N is -. — one dash one dot, like N has one hump',
+  'O':'O is --- — three dashes, like O is a long full letter',
+  'P':'P is .--. — like a P shape: up-over-over-down',
+  'Q':'Q is --.- — like CW (Q shorthand for "what is your callsign?")',
+  'R':'R is .-. — dit dah dit — like aROUnd',
+  'S':'S is ... — three dots, like SOS (Save Our Souls)',
+  'T':'T is - — just ONE dash — simplest dash letter',
+  'U':'U is ..- — two dots then dash, like YOU: di-di-dah',
+  'V':'V is ...- — three dots and dash, like Beethoven\'s 5th (da-da-da-DUM)',
+  'W':'W is .-- — dot then two dashes, like W has two V shapes',
+  'X':'X is -..- — like a kiss: dah di di dah',
+  'Y':'Y is -.-- — like WHY: dah di dah dah',
+  'Z':'Z is --.. — two dashes two dots, like Z has two lines',
+  '0':'0 is five dashes — long like zero is the longest number',
+  '1':'1 is .---- — one dot four dashes',
+  '2':'2 is ..--- — two dots three dashes',
+  '3':'3 is ...-- — three dots two dashes',
+  '4':'4 is ....- — four dots one dash',
+  '5':'5 is ..... — five dots, like giving five',
+};
+
+// ── CURRICULUM ────────────────────────────────────────────────
+const WEEKS = [
+  {w:1,name:"Letters A–E",color:"#22d3ee",chars:['A','B','C','D','E'],focus:"The first 5 letters. E is just one dot — the simplest signal in Morse."},
+  {w:2,name:"Letters F–J",color:"#22d3ee",chars:['F','G','H','I','J'],focus:"5 more letters. H is 4 dots — easy. I is 2 dots — even easier."},
+  {w:3,name:"Letters K–O",color:"#f5a623",chars:['K','L','M','N','O'],focus:"The middle letters. M and T are the simplest — just dashes."},
+  {w:4,name:"Letters P–T",color:"#f5a623",chars:['P','Q','R','S','T'],focus:"SOS lives here — S is 3 dots, O is 3 dashes. T is just one dash."},
+  {w:5,name:"Letters U–Z",color:"#a78bfa",chars:['U','V','W','X','Y','Z'],focus:"Final letters! V is famous — Beethoven's 5th: dit-dit-dit-DAH."},
+  {w:6,name:"Numbers 0–9",color:"#a78bfa",chars:['0','1','2','3','4','5','6','7','8','9'],focus:"Numbers follow a perfect pattern — 1 dot per number up to 5, then reverse."},
+  {w:7,name:"Words & SOS",color:"#00d17a",chars:['S','O','S'],focus:"Put it all together. Spell real words in Morse. Send SOS: ...---..."},
+  {w:8,name:"Full Mastery",color:"#00d17a",chars:['A','E','I','O','U','S','T','N','R'],focus:"Speed and confidence. Read Morse without thinking. You know the full alphabet."},
+];
+
+function buildDays(){
+  const days=[];
+  WEEKS.forEach((wk,wi)=>{
+    for(let d=1;d<=5;d++){
+      const isReview=d===5;
+      const charsToday=isReview?wk.chars:[wk.chars[Math.min(d-1,wk.chars.length-1)],...(d>1?wk.chars.slice(0,d-1):[])];
+      const uniqueChars=[...new Set(charsToday)].slice(0,Math.min(6,wk.chars.length));
+      days.push({
+        w:wk.w, d, dayNum:(wi*5)+d,
+        title:isReview?`Week ${wk.w} Review — ${wk.name}`:`${wk.name} — Day ${d}`,
+        focus:isReview?`Review all ${wk.name} and build speed. Quiz yourself until it\'s automatic.`:wk.focus,
+        chars:uniqueChars,
+        checks:[
+          'Study today\'s Morse characters',
+          'Listen to audio for each character',
+          'Complete flashcard deck',
+          'Practice with the keyer',
+          `Score 80%+ on today's quiz`
+        ],
+        tip:isReview?`Review day — go back over every character from this week. Speed comes from repetition.`:TRICKS[uniqueChars[0]]||'Listen to the rhythm — Morse is a language of sound, not just symbols.'
+      });
+    }
+  });
+  return days;
+}
+
+const DAYS = buildDays();
+
+// ── STATE ─────────────────────────────────────────────────────
+const LS='morse_v1';
+let state={completedDays:{},activeDay:1,activeWeek:1,qzCorrect:0,qzTotal:0,streak:0,lastDone:null,learnedChars:[]};
+let fcIdx=0,fcFlipped=false;
+let qzCurrent=null,qzAnswered=false;
+// Keyer state
+let keyerBuffer='',keyerDecoded='',dotDuration=120,keyStart=0,keyTimer=null;
+
+function save(){try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){}}
+function load(){try{const r=localStorage.getItem(LS);if(r)state={...state,...JSON.parse(r)};}catch(e){}}
+
+function countDone(){return Object.keys(state.completedDays).length;}
+
+// ── AUDIO ─────────────────────────────────────────────────────
+let audioCtx=null;
+function getAudio(){
+  if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function beep(duration, freq=600){
+  return new Promise(resolve=>{
+    try{
+      const ctx=getAudio();
+      const osc=ctx.createOscillator();
+      const gain=ctx.createGain();
+      osc.connect(gain);gain.connect(ctx.destination);
+      osc.frequency.value=freq;
+      osc.type='sine';
+      gain.gain.setValueAtTime(0,ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.3,ctx.currentTime+0.01);
+      gain.gain.linearRampToValueAtTime(0.3,ctx.currentTime+duration/1000-0.01);
+      gain.gain.linearRampToValueAtTime(0,ctx.currentTime+duration/1000);
+      osc.start(ctx.currentTime);
+      osc.stop(ctx.currentTime+duration/1000);
+      setTimeout(resolve,duration+30);
+    }catch(e){resolve();}
+  });
+}
+
+async function playMorse(code, wpm=12){
+  const dot=1200/wpm;
+  for(let i=0;i<code.length;i++){
+    if(code[i]==='.')await beep(dot);
+    else if(code[i]==='-')await beep(dot*3);
+    if(i<code.length-1)await new Promise(r=>setTimeout(r,dot));
+  }
+}
+
+async function playChar(char){
+  const code=MORSE[char.toUpperCase()];
+  if(code)await playMorse(code);
+}
+
+// ── RENDER ────────────────────────────────────────────────────
+function render(){
+  const done=countDone();
+  document.getElementById('stat-days').textContent=done;
+  document.getElementById('stat-chars').textContent=state.learnedChars?.length||0;
+  document.getElementById('stat-acc').textContent=state.qzTotal>0?Math.round(state.qzCorrect/state.qzTotal*100)+'%':'—';
+  const pct=Math.round(done/40*100);
+  document.getElementById('prog-val').textContent=`${done} / 40 · ${pct}%`;
+  document.getElementById('prog-fill').style.width=pct+'%';
+  renderWeekTabs();
+  renderDayGrid();
+  renderLesson();
+}
+
+function renderWeekTabs(){
+  document.getElementById('week-tabs').innerHTML=WEEKS.map((wk,i)=>
+    `<button class="wtab${state.activeWeek===wk.w?' on':''}" onclick="setWeek(${wk.w})"
+      style="${state.activeWeek===wk.w?`background:${wk.color};border-color:${wk.color};color:#000`:''}"
+      >Week ${wk.w}: ${wk.name}</button>`
+  ).join('');
+}
+
+function setWeek(w){
+  state.activeWeek=w;
+  const firstDay=DAYS.find(d=>d.w===w);
+  if(firstDay)state.activeDay=firstDay.dayNum;
+  fcIdx=0;fcFlipped=false;
+  save();render();
+}
+
+function renderDayGrid(){
+  const weekDays=DAYS.filter(d=>d.w===state.activeWeek);
+  document.getElementById('day-grid').innerHTML=weekDays.map(d=>{
+    const done=!!state.completedDays[d.dayNum];
+    const current=state.activeDay===d.dayNum;
+    const sc=state.completedDays[d.dayNum]?.score||0;
+    return `<button class="day-btn${done?' done':''}${current?' current':''}" onclick="selectDay(${d.dayNum})">
+      <span class="day-lbl">Day</span>
+      <span class="day-n">${d.dayNum}</span>
+      <span class="dchk">✓</span>
+      ${done?`<span class="day-sc">${sc}%</span>`:''}
+    </button>`;
+  }).join('');
+}
+
+function selectDay(n){
+  state.activeDay=n;
+  fcIdx=0;fcFlipped=false;
+  save();render();
+  document.getElementById('lesson-area').scrollIntoView({behavior:'smooth'});
+}
+
+function renderLesson(){
+  const lesson=DAYS.find(d=>d.dayNum===state.activeDay);
+  if(!lesson)return;
+  const done=!!state.completedDays[state.activeDay];
+  const checks=state.completedDays[state.activeDay]?.checks||{};
+  const wk=WEEKS.find(w=>w.w===lesson.w)||WEEKS[0];
+
+  let html=`<div class="lesson-hdr">
+    <div class="lesson-week-lbl">Week ${lesson.w} · Day ${lesson.d} · Lesson ${lesson.dayNum}</div>
+    <div class="lesson-title">${lesson.title}</div>
+    <div class="lesson-focus">${lesson.focus}</div>
+    <span class="lesson-badge" style="background:${wk.color}22;border-color:${wk.color}44;color:${wk.color}">Week ${lesson.w} — ${wk.name}</span>
+  </div>`;
+
+  if(done){
+    html+=`<div class="complete-banner"><h3>✓ Day ${lesson.dayNum} Complete!</h3><p>Score: ${state.completedDays[state.activeDay].score}% · Keep going.</p></div>`;
+  }
+
+  // Morse reference for today's chars
+  html+=`<div class="card" style="margin-bottom:14px">
+    <div class="ct">Today's Characters</div>
+    ${lesson.chars.map(ch=>`
+      <div class="morse-item">
+        <span class="morse-char">${ch}</span>
+        <span class="morse-code">${MORSE[ch]||''}</span>
+        <span class="morse-word">${TRICKS[ch]?TRICKS[ch].split('—')[1]?.trim()||'':''}</span>
+        <button class="morse-play" onclick="playChar('${ch}')">🔊 Hear</button>
+      </div>`).join('')}
+    <div class="tip-box" style="margin-top:12px"><strong>💡 Memory tip:</strong> ${lesson.tip}</div>
+  </div>`;
+
+  html+=`<div class="sg">
+    <div class="card">
+      <div class="ct">Today's Checklist</div>
+      ${lesson.checks.map((item,i)=>`<div class="crow">
+        <div class="chk${checks[i]?' on':''}" onclick="toggleCheck(${state.activeDay},${i})"></div>
+        <span class="clbl${checks[i]?' done':''}" onclick="toggleCheck(${state.activeDay},${i})">${item}</span>
+      </div>`).join('')}
+    </div>
+    <div class="card">
+      <div class="ct">Full Reference — Click to Hear</div>
+      <div class="ref-grid">
+        ${lesson.chars.map(ch=>`<div class="ref-item" onclick="playChar('${ch}')">
+          <span class="ref-char">${ch}</span>
+          <span class="ref-code">${MORSE[ch]||''}</span>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+
+  // Flashcard
+  const fc=lesson.chars[fcIdx%lesson.chars.length];
+  const showAsCode=fcIdx%2===0;
+  html+=`<div class="card" style="margin-bottom:14px">
+    <div class="ct">Flashcards — ${fcIdx%lesson.chars.length+1} of ${lesson.chars.length}</div>
+    <div class="flashcard${fcFlipped?' flipped':''}" id="fc-card" onclick="flipFC()">
+      <div class="fc-label">${showAsCode?'What letter is this?':'What is the Morse code?'}</div>
+      <div class="fc-main">${showAsCode?MORSE[fc]:fc}</div>
+      <div class="fc-answer" style="display:${fcFlipped?'block':'none'}">${showAsCode?fc:MORSE[fc]}</div>
+      <div class="fc-tap" style="display:${fcFlipped?'none':'block'}">tap to reveal · click 🔊 to hear the beeps</div>
+      ${fcFlipped?`<div class="fc-tip">${TRICKS[fc]?.split('—')[0]?.trim()||''}</div>`:''}
+    </div>
+    <div style="text-align:center;margin-bottom:10px">
+      <button class="aud-btn" onclick="playChar('${fc}')">🔊 Hear ${fc} in Morse</button>
+    </div>
+    <div class="fc-nav" style="display:${fcFlipped?'flex':'none'}">
+      <button class="fc-btn again" onclick="nextFC(false)">🔄 Again</button>
+      <button class="fc-btn good" onclick="nextFC(true)">✓ Got it!</button>
+    </div>
+  </div>`;
+
+  // Practice Keyer
+  html+=`<div class="keyer card" style="margin-bottom:14px">
+    <div class="ct">Practice Keyer — Tap to send Morse</div>
+    <div class="keyer-display" id="keyer-display">· · ·</div>
+    <div class="keyer-decoded" id="keyer-decoded">Tap the key below</div>
+    <button class="key-btn" id="key-btn"
+      onmousedown="keyDown()" onmouseup="keyUp()"
+      ontouchstart="event.preventDefault();keyDown()" ontouchend="event.preventDefault();keyUp()">
+      KEY
+    </button>
+    <div class="keyer-btns">
+      <button class="keyer-small" onclick="clearKeyer()">Clear</button>
+      <button class="keyer-small" onclick="playKeyer()">🔊 Play back</button>
+      <button class="keyer-small" onclick="addSpace()">Space</button>
+    </div>
+    <div style="font-size:12px;color:var(--text3);margin-top:10px;text-align:center">Short tap = dot (.) · Long tap = dash (—) · Pause between letters</div>
+  </div>`;
+
+  // Quiz
+  html+=`<div class="card" style="margin-bottom:16px">
+    <div class="ct">Mini Quiz</div>
+    <div class="qz-stats">
+      <div class="qs"><div class="qs-n" id="qz-c">${state.qzCorrect||0}</div><div class="qs-l">correct</div></div>
+      <div class="qs"><div class="qs-n" id="qz-t">${state.qzTotal||0}</div><div class="qs-l">attempted</div></div>
+      <div class="qs"><div class="qs-n" id="qz-a">${state.qzTotal>0?Math.round(state.qzCorrect/state.qzTotal*100)+'%':'—'}</div><div class="qs-l">accuracy</div></div>
+    </div>
+    <div id="quiz-area"></div>
+    <div class="btn-row" style="margin-top:12px">
+      <button class="btn go" onclick="nextQuiz()">Next question →</button>
+      ${!done?`<button class="btn" onclick="markDone()">Mark day complete ✓</button>`:''}
+    </div>
+  </div>`;
+
+  document.getElementById('lesson-area').innerHTML=html;
+  nextQuiz(lesson.chars);
+  updateQzStats();
+  keyerBuffer='';keyerDecoded='';
+}
+
+function toggleCheck(day,idx){
+  if(!state.completedDays[day])state.completedDays[day]={score:0,checks:{}};
+  state.completedDays[day].checks[idx]=!state.completedDays[day].checks[idx];
+  save();renderLesson();
+}
+
+function markDone(){
+  const lesson=DAYS.find(d=>d.dayNum===state.activeDay);
+  if(!lesson)return;
+  const acc=state.qzTotal>0?Math.round(state.qzCorrect/state.qzTotal*100):100;
+  if(!state.completedDays[state.activeDay])state.completedDays[state.activeDay]={score:0,checks:{}};
+  state.completedDays[state.activeDay].score=acc;
+  // Add chars to learned
+  lesson.chars.forEach(ch=>{if(!state.learnedChars)state.learnedChars=[];if(!state.learnedChars.includes(ch))state.learnedChars.push(ch);});
+  // Streak
+  const today=new Date().toLocaleDateString('en-CA');
+  if(state.lastDone!==today){state.streak=(state.streak||0)+1;state.lastDone=today;}
+  // Advance
+  if(state.activeDay<40){
+    state.activeDay++;
+    const nextLesson=DAYS.find(d=>d.dayNum===state.activeDay);
+    if(nextLesson)state.activeWeek=nextLesson.w;
+  }
+  fcIdx=0;fcFlipped=false;state.qzCorrect=0;state.qzTotal=0;
+  save();render();
+}
+
+// ── FLASHCARDS ────────────────────────────────────────────────
+function flipFC(){
+  if(!fcFlipped){
+    fcFlipped=true;
+    const lesson=DAYS.find(d=>d.dayNum===state.activeDay);
+    if(lesson)playChar(lesson.chars[fcIdx%lesson.chars.length]);
+    renderLesson();
+  }
+}
+function nextFC(learned){
+  const lesson=DAYS.find(d=>d.dayNum===state.activeDay);
+  if(!lesson)return;
+  fcIdx=(fcIdx+1)%(lesson.chars.length*2);
+  fcFlipped=false;
+  renderLesson();
+}
+
+// ── QUIZ ──────────────────────────────────────────────────────
+let currentQuizChars=[];
+function nextQuiz(chars){
+  if(chars)currentQuizChars=chars;
+  if(!currentQuizChars.length)return;
+  qzAnswered=false;
+  const idx=Math.floor(Math.random()*currentQuizChars.length);
+  qzCurrent=currentQuizChars[idx];
+  const showCode=Math.random()>0.5;
+  const q=showCode?MORSE[qzCurrent]:qzCurrent;
+  const ans=showCode?qzCurrent:MORSE[qzCurrent];
+  // Distractors from all learned chars
+  const allChars=Object.keys(MORSE);
+  const distractors=allChars.filter(ch=>ch!==qzCurrent).sort(()=>Math.random()-0.5).slice(0,3).map(ch=>showCode?ch:MORSE[ch]);
+  const opts=[ans,...distractors].sort(()=>Math.random()-0.5);
+  const area=document.getElementById('quiz-area');if(!area)return;
+  area.innerHTML=`
+    <div class="quiz-q-label">${showCode?'What letter is this Morse code?':'What is the Morse code for:'}</div>
+    <div class="quiz-q">${q}</div>
+    <div style="text-align:center;margin-bottom:12px">
+      <button class="aud-btn" onclick="playChar('${qzCurrent}')">🔊 Hear it</button>
+    </div>
+    <div class="quiz-opts">${opts.map(o=>`<button class="qopt" onclick="checkQ(this,'${o.replace(/'/g,"\\'")}','${ans.replace(/'/g,"\\'")}')">${o}</button>`).join('')}</div>
+    <div id="qz-res" style="text-align:center;font-size:13px;font-weight:500;min-height:22px;margin-top:8px;color:var(--text2)"></div>`;
+  updateQzStats();
+}
+
+function checkQ(btn,chosen,ans){
+  if(qzAnswered)return;
+  qzAnswered=true;state.qzTotal=(state.qzTotal||0)+1;
+  const correct=chosen===ans;
+  btn.classList.add(correct?'correct':'wrong');
+  document.querySelectorAll('.qopt').forEach(el=>{el.classList.add('locked');if(el.textContent===ans)el.classList.add('correct');});
+  if(correct){state.qzCorrect=(state.qzCorrect||0)+1;if(qzCurrent)playChar(qzCurrent);}
+  const r=document.getElementById('qz-res');
+  if(r){r.textContent=correct?`✓ Correct! ${qzCurrent} = ${MORSE[qzCurrent]}`:`✗ ${qzCurrent} = ${MORSE[qzCurrent]}`;r.style.color=correct?'var(--green)':'var(--coral)';}
+  save();updateQzStats();
+}
+
+function updateQzStats(){
+  const c=document.getElementById('qz-c'),t=document.getElementById('qz-t'),a=document.getElementById('qz-a');
+  if(c)c.textContent=state.qzCorrect||0;
+  if(t)t.textContent=state.qzTotal||0;
+  if(a)a.textContent=state.qzTotal>0?Math.round(state.qzCorrect/state.qzTotal*100)+'%':'—';
+}
+
+// ── KEYER ─────────────────────────────────────────────────────
+function keyDown(){
+  document.getElementById('key-btn')?.classList.add('pressed');
+  keyStart=Date.now();
+  if(keyTimer)clearTimeout(keyTimer);
+}
+
+function keyUp(){
+  document.getElementById('key-btn')?.classList.remove('pressed');
+  const duration=Date.now()-keyStart;
+  const symbol=duration<dotDuration*2?'.':'-';
+  keyerBuffer+=symbol;
+  updateKeyerDisplay();
+  // Auto-decode after pause
+  if(keyTimer)clearTimeout(keyTimer);
+  keyTimer=setTimeout(()=>{
+    const decoded=MORSE_REVERSE[keyerBuffer]||'?';
+    keyerDecoded+=decoded;
+    keyerBuffer='';
+    updateKeyerDisplay();
+  },dotDuration*3);
+}
+
+function updateKeyerDisplay(){
+  const disp=document.getElementById('keyer-display');
+  const dec=document.getElementById('keyer-decoded');
+  if(disp)disp.textContent=keyerBuffer||'· · ·';
+  if(dec)dec.textContent=keyerDecoded||'Tap the key below';
+}
+
+function clearKeyer(){
+  keyerBuffer='';keyerDecoded='';
+  updateKeyerDisplay();
+}
+
+async function playKeyer(){
+  const text=keyerDecoded||keyerBuffer;
+  if(!text)return;
+  for(const ch of text.toUpperCase()){
+    if(MORSE[ch])await playChar(ch);
+    await new Promise(r=>setTimeout(r,200));
+  }
+}
+
+function addSpace(){keyerDecoded+=' ';updateKeyerDisplay();}
+
+// ── INIT ──────────────────────────────────────────────────────
+load();render();
+</script>
+</body>
+</html>
